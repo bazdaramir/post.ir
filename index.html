@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرکت ملی پست — طرح بازطراحی</title>
+<meta name="description" content="طرح پیشنهادی بازطراحی سایت شرکت ملی پست">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<link rel="preload" href="assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cube" viewBox="0 0 20 22"><path d="M10 0 20 5.500 10 11 0 5.500z" fill="#FCD603"/><path d="M0 5.500 10 11v11L0 16.500z" fill="#0B3A99"/><path d="M20 5.500 10 11v11l10-5.500z" fill="#00226C"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">پرش به محتوا</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="assets/brand/logo.png" width="262" height="50" alt="شرکت ملی پست ایران">
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="منوی اصلی">
+    <a href="#services">خدمات</a>
+    <a href="#journey">مسیر مرسوله</a>
+    <a href="#vision">چشم‌انداز</a>
+    <a href="#news">اخبار</a>
+    <a href="#support">تماس</a>
+    <a href="https://post.ir/en-US/post/1/page/%D8%B5%D9%81%D8%AD%D9%87-%D8%A7%D8%B5%D9%84%DB%8C" lang="en">EN</a>
+  </nav>
+  <a class="btn btn--yellow nav__cta" href="#track">رهگیری مرسوله</a>
+  <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="منو"><span></span><span></span><span></span></button>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO (PostalTruckHero3D) ================= -->
+<section class="post-hero" id="top" aria-label="شرکت ملی پست">
+  <div class="post-hero__stage">
+    <canvas id="postCanvas" aria-label="صحنه‌ی بارگیری پست — روی یک مرسوله بزنید تا اطلاعات آن نمایش داده شود"></canvas>
+
+    <div class="parcel-card" id="parcelCard" aria-live="polite">
+      <div class="parcel-card__box" role="dialog" aria-label="اطلاعات مرسوله">
+        <div class="parcel-card__head">
+          <span>پیگیری مرسوله</span>
+          <button class="parcel-card__close" type="button" aria-label="بستن" id="parcelClose">✕</button>
+        </div>
+        <div class="parcel-card__body">
+          <div><div class="muted">کد رهگیری</div><div class="code" data-f="tracking"></div></div>
+          <span class="chip" data-f="status"></span>
+          <dl class="rows">
+            <dt>مسیر</dt><dd data-f="route"></dd>
+            <dt>خدمت</dt><dd data-f="service"></dd>
+            <dt>وزن</dt><dd data-f="weight"></dd>
+          </dl>
+          <ol class="steps" data-f="steps"></ol>
+          <div class="note">داده‌ی نمونه — برای نمایش</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="پخش صدا" title="پخش صدا">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+        <path class="on" d="M15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/>
+        <path class="off" d="m16 9 6 6M22 9l-6 6"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="post-hero__copy">
+    <div>
+      <p class="eyebrow"><svg><use href="#i-cube"/></svg>شرکت ملی پست ایران</p>
+      <h1>ارسال مطمئن،<span>به هر نقطه از ایران.</span></h1>
+      <p class="lead">مرسوله‌هایتان را ثبت کنید، لحظه به لحظه رهگیری کنید و با خیال آسوده تحویل بگیرید.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#track">رهگیری مرسوله <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#services">خدمات پستی</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRACKING ================= -->
+<div class="wrap track-wrap" id="track">
+  <div class="track card">
+    <form class="track__form" id="trackForm" novalidate>
+      <label for="trackInput"><svg class="cube"><use href="#i-cube"/></svg>رهگیری مرسولات پستی</label>
+      <div class="track__field">
+        <input id="trackInput" inputmode="numeric" autocomplete="off" placeholder="شماره‌ی مرسوله را وارد کنید" aria-describedby="trackMsg">
+        <button class="btn btn--yellow" type="submit">جستجو</button>
+      </div>
+      <p class="track__msg" id="trackMsg" role="status">شماره‌ی مرسوله ۱۳ تا ۲۴ رقم است.</p>
+    </form>
+    <ul class="quick">
+      <li><a href="https://post.ir/fa-IR/post/4994/"><img class="pic" src="assets/brand/calculate.png" alt="">نرخنامه</a></li>
+      <li><a href="https://ceo.post.ir/"><img class="pic" src="assets/brand/shenaseposti.png" alt="">سخنی با مدیرعامل</a></li>
+      <li><a href="https://post.ir/fa-IR/DouranPortal/5974/"><img class="pic" src="assets/brand/postreject.png" alt="">ممنوعات پستی</a></li>
+      <li><a href="https://post.ir/fa-IR/DouranPortal/7425/"><img class="pic" src="assets/brand/unitslist.png" alt="">پوشش نشانی استاندارد</a></li>
+      <li><a href="https://my.post.ir/"><img class="pic" src="assets/brand/shenaseposti.png" alt="">پست من</a></li>
+      <li><a href="https://post.ir/fa-IR/DouranPortal/4999/"><img class="pic" src="assets/brand/servicesdesk.png" alt="">میز خدمت</a></li>
+      <li><a href="https://post.ir/fa-IR/DouranPortal/5645/"><img class="pic" src="assets/brand/unitslist.png" alt="">لیست دفاتر</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= SERVICES: text right, counter left ================= -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__text reveal">
+        <p class="eyebrow"><svg><use href="#i-cube"/></svg>خدمات پستی</p>
+        <h2>هر کاری با پست دارید،<span>از همین‌جا شروع کنید.</span></h2>
+        <p class="lead">از یافتن کدپستی و خرید تمبر تا احراز هویت مکانی و پست خارجه؛ پیشخوان پست حالا روی صفحه‌ی شماست.</p>
+        <ul class="ticks">
+          <li>خدمات فیزیکی، الکترونیکی و مالی</li>
+          <li>گسترده‌ترین شبکه‌ی ارتباطات فیزیکی کشور</li>
+          <li>دسترسی مستقیم به سامانه‌های رسمی پست</li>
+        </ul>
+      </div>
+      <div class="split__art reveal">
+        <div class="counter"><canvas data-counter role="img" aria-label="پیشخوان دفتر پست؛ مشتری به پیشخوان می‌آید"></canvas></div>
+      </div>
+    </div>
+
+    <ul class="services">
+      <li class="reveal"><a class="card svc" href="https://gnaf2.post.ir/"><i><img class="pic" src="assets/brand/item1.png" alt=""></i><b>یافتن کدپستی</b><span>جستجوی کدپستی و نشانی روی سامانه‌ی جی‌نف</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://ebazar.post.ir/stamp"><i><img class="pic" src="assets/brand/item2.png" alt=""></i><b>تمبر</b><span>خرید و اشتراک تمبرهای پست ایران</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://gnaf2.post.ir/certification"><i><img class="pic" src="assets/brand/item4.png" alt=""></i><b>گواهی کدپستی</b><span>دریافت گواهی رسمی کدپستی ملک</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://postyafteh.post.ir/"><i><img class="pic" src="assets/brand/item5.png" alt=""></i><b>پست یافته</b><span>پیگیری مدارک و اشیای پیداشده</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://ebazar.post.ir/"><i><img class="pic" src="assets/brand/item6.png" alt=""></i><b>بازار الکترونیک</b><span>فروشگاه اینترنتی محصولات و خدمات پستی</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://ehraz.post.ir/"><i><img class="pic" src="assets/brand/item7.png" alt=""></i><b>احراز هویت مکانی</b><span>تأیید نشانی محل سکونت یا کار</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://post.ir/fa-IR/DouranPortal/4926/"><i><img class="pic" src="assets/brand/item8.png" alt=""></i><b>پست خارجه</b><span>ارسال و دریافت مرسولات بین‌المللی</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://ehraz.post.ir/certificate"><i><img class="pic" src="assets/brand/shenaseposti.png" alt=""></i><b>نشانیت</b><span>گواهی نشانی تأییدشده برای شما</span></a></li>
+      <li class="reveal"><a class="card svc" href="https://post.ir/fa-IR/post/5079/"><i><img class="pic" src="assets/brand/item9.png" alt=""></i><b>شرکای تجاری</b><span>همکاری کسب‌وکارها با شبکه‌ی پست</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= JOURNEY (dark block) ================= -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow"><svg><use href="#i-cube"/></svg>مسیر مرسوله</p>
+        <h2>یک بسته،<span>چهار ایستگاه.</span></h2>
+      </div>
+      <p class="lead">هر مرسوله از لحظه‌ی ثبت تا رسیدن به دست گیرنده قابل رهگیری است. با شماره‌ی مرسوله همیشه می‌دانید بسته‌تان کجاست.</p>
+    </div>
+    <ol class="stations">
+      <li class="reveal"><em>۰۱</em><div class="stack" data-n="1"></div><h3>ثبت</h3><p>مشخصات فرستنده، گیرنده و بسته ثبت می‌شود و شماره‌ی مرسوله می‌گیرید.</p></li>
+      <li class="reveal"><em>۰۲</em><div class="stack" data-n="2"></div><h3>قبول</h3><p>بسته در دفتر پستی تحویل گرفته، وزن و برچسب‌گذاری می‌شود.</p></li>
+      <li class="reveal is-hot"><em>۰۳</em><div class="stack" data-n="3"></div><h3>در مسیر</h3><p>مرسوله در مراکز تجزیه و مبادلات مرتب و با ناوگان پست جابه‌جا می‌شود.</p></li>
+      <li class="reveal"><em>۰۴</em><div class="stack" data-n="4"></div><h3>تحویل</h3><p>نامه‌رسان بسته را در نشانی گیرنده تحویل می‌دهد.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= VISION: text right, counter left ================= -->
+<section class="section section--soft" id="vision">
+  <div class="wrap split">
+    <div class="split__text reveal">
+      <p class="eyebrow"><svg><use href="#i-cube"/></svg>در شرکت ملی پست</p>
+      <h2>نسل سوم خدمات<span>در صنعت پست.</span></h2>
+      <div class="tabs" role="tablist" aria-label="برنامه‌های پست">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">چشم‌انداز</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">جی‌نف</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">پست سبز</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">دستیار پستی من</button>
+        <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">شیپ</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <p>پیشرو در ارائه‌ی خدمات پستی و لجستیک، قابل اطمینان، با هدف ایفای نقش مؤثر در زیست‌بوم اقتصاد دیجیتال کشور، استقرار نسل سوم خدمات در صنعت پست و کسب تجربه‌ی متمایز برای مشتریان.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <p>جی‌نف یک پروژه‌ی ملی برای هویت‌بخشی به مکان‌هاست: نقشه و نشانی به کدپستی متصل می‌شود و همانند کد ملی افراد، برای هر مکان کد شناسایی یکتا صادر می‌شود.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <p>شرکت ملی پست در راستای مسئولیت اجتماعی و تعهدات بین‌المللی برای حفاظت از محیط‌زیست و کاهش گازهای گلخانه‌ای، تحقق پست سبز را در دستور کار خود قرار داده است.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <p>دستیار پستی من، راهی آسان و سریع برای دسترسی به خدمات پستی در پیام‌رسان‌هایی مانند «بله» و اپلیکیشن‌های پرداخت است.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <p>شیپ، شناسه‌ی یکتای پستی است که هر مرسوله را در سراسر شبکه‌ی پست قابل شناسایی و پیگیری می‌کند.</p>
+      </div>
+    </div>
+    <div class="split__art reveal">
+      <div class="counter"><canvas data-counter role="img" aria-label="پیشخوان دفتر پست"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow"><svg><use href="#i-cube"/></svg>اخبار</p>
+        <h2>تازه‌ها از<span>شبکه‌ی پست.</span></h2>
+      </div>
+      <a class="btn btn--dark" href="https://post.ir/">همه‌ی خبرها <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="news">
+      <article class="card news__lead reveal">
+        <div class="art" aria-hidden="true"><div class="stack stack--big" data-n="6"></div></div>
+        <time>۳۰ آذر ۱۴۰۵</time>
+        <h3>حمایت پست سمنان از کسب‌وکارهای اینترنتی با توسعه‌ی خدمات ویژه</h3>
+        <p>مدیرکل پست استان سمنان از اجرای برنامه‌های نظارتی برای ارتقای کیفیت خدمات، مدیریت ترافیک مرسولات در روزهای اوج خرید اینترنتی و توسعه‌ی خدمات ویژه برای کسب‌وکارهای آنلاین خبر داد.</p>
+      </article>
+      <div class="news__list">
+        <article class="card reveal"><time>۳۰ آذر ۱۴۰۵</time><h3>پیام تبریک مدیرعامل شرکت ملی پست به مناسبت شب یلدا</h3></article>
+        <article class="card reveal"><time>۳۰ آذر ۱۴۰۵</time><h3>از نامه‌های کودکان به بابانوئل تا پیوند نسل‌ها؛ روایت متفاوتی از نقش اجتماعی پست</h3></article>
+        <article class="card reveal"><time>۳۰ آذر ۱۴۰۵</time><h3>جابه‌جایی بیش از ۳۸۲ هزار مرسوله در ۲۴ روز؛ پست مازندران در اوج ترافیک خریدهای اینترنتی</h3></article>
+        <article class="card reveal"><time>۲۹ آذر ۱۴۰۵</time><h3>پویش سامان؛ از آزادسازی منابع راکد تا نهادینه‌سازی فرهنگ بهره‌وری</h3></article>
+        <article class="card reveal"><time>۲۷ آذر ۱۴۰۵</time><h3>رونمایی از تمبر اختصاصی سند راهبرد ملی پیشرفت صنعتی</h3></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT: text right, counter left ================= -->
+<section class="section section--soft" id="support">
+  <div class="wrap split">
+    <div class="split__text reveal">
+      <p class="eyebrow"><svg><use href="#i-cube"/></svg>ارتباط با مشتریان</p>
+      <h2>پاسخگویی ۲۴ ساعته،<span>ضمانت خدمات ماست.</span></h2>
+      <p class="lead">سؤال، شکایت یا درخواست غرامت دارید؟ مرکز تماس پست شبانه‌روز پاسخگوی شماست.</p>
+      <a class="call" href="tel:193"><svg class="ic"><use href="#i-phone"/></svg><b>۱۹۳</b><span>مرکز تماس پست</span></a>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://post.ir/fa-IR/post/5985/">ثبت شکایت</a>
+        <a class="btn btn--ghost" href="https://post.ir/fa-IR/post/4948/">سؤالات متداول</a>
+        <a class="btn btn--ghost" href="https://post.ir/fa-IR/post/5983/">غرامت</a>
+      </div>
+    </div>
+    <div class="split__art reveal">
+      <div class="counter"><canvas data-counter role="img" aria-label="پیشخوان دفتر پست"></canvas></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a class="brand brand--light" href="#top"><img src="assets/brand/logo.png" width="262" height="50" alt="شرکت ملی پست ایران"></a>
+      <p>ارائه‌ی خدمات پستی باکیفیت از طریق گسترده‌ترین شبکه‌ی ارتباطات فیزیکی کشور.</p>
+    </div>
+    <div><h4>در شرکت ملی پست</h4><a href="https://post.ir/fa-IR/DouranPortal/5604/">تاریخچه‌ی شرکت</a><a href="https://post.ir/fa-IR/DouranPortal/5605/">معرفی شرکت</a><a href="https://post.ir/fa-IR/post/4994/">نرخنامه</a></div>
+    <div><h4>ارتباط با ما</h4><a href="https://post.ir/fa-IR/post/4945/">تماس با ما</a><a href="https://ceo.post.ir/">سخنی با مدیرعامل</a><a href="https://post.ir/fa-IR/post/5985/">ثبت شکایات</a></div>
+    <div><h4>سرویس‌ها</h4><a href="https://tracking.post.ir/">رهگیری مرسولات</a><a href="https://najatracking.post.ir/">رهگیری سازمانی</a><a href="https://my.post.ir/">پست من</a></div>
+  </div>
+  <div class="footer__bar">طرح پیشنهادی بازطراحی سایت شرکت ملی پست</div>
+</footer>
+
+<script src="assets/postal-hero.min.js"></script>
+<script src="assets/post-office-counter.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

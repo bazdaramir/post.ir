@@ -1,0 +1,14 @@
+{
+  "name": "post-ir-redesign",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/hero/PostalTruckHero3D/preview-mount.ts --bundle --minify --format=iife --outfile=assets/postal-hero.min.js && esbuild src/counter/PostOfficeCounter3D/mount.ts --bundle --minify --format=iife --outfile=assets/post-office-counter.min.js",
+    "serve": "http-server -p 5178 -c-1 ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "http-server": "^14.1.1",
+    "pngjs": "^7.0.0",
+    "three": "^0.188.0"
+  }
+}
