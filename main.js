@@ -4,9 +4,6 @@
 
   /* ---------- navigation ---------- */
   var nav = $('#nav'), toggle = $('#navToggle');
-  var onScroll = function () { nav.classList.toggle('is-stuck', window.scrollY > 24); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
   function setMenu(open) { nav.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); }
   toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
   $$('#navLinks a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
@@ -53,27 +50,6 @@
       next.focus();
     });
   });
-
-  /* ---------- isometric parcel stacks ---------- */
-  var SPOTS = [[0, 24], [22, 36], [44, 24], [22, 12], [44, 48], [0, 48]];
-  $$('.stack').forEach(function (el) {
-    var n = +el.dataset.n, big = el.classList.contains('stack--big'), k = big ? 1.27 : 1;
-    var spots = n === 1 ? [[22, 30]] : SPOTS.slice(0, n).sort(function (a, b) { return a[1] - b[1]; });
-    el.innerHTML = spots.map(function (p) {
-      return '<svg aria-hidden="true" style="left:' + p[0] * k + 'px;top:' + p[1] * k + 'px"><use href="#i-cube"/></svg>';
-    }).join('');
-  });
-
-  /* ---------- scroll reveal ---------- */
-  if ('IntersectionObserver' in window) {
-    document.documentElement.classList.add('js');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.reveal').forEach(function (el) { io.observe(el); });
-  }
 
   /* ---------- 3D scenes ---------- */
   var soundBtn = $('#soundBtn');
